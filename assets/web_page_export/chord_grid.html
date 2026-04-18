@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <title>Document</title> -->
+
+    <style>
+        /* .chord-grid-container {
+          display: grid;
+          background-color: #2196F3;
+          padding: 10px;
+          grid-template-columns: auto auto auto auto;
+          grid-template-rows: auto;
+          justify-content: center;
+        } */
+        /* .beat-item {
+          background-color: rgba(255, 255, 255, 0.8);
+          border: 1px solid rgba(0, 0, 0, 0.8);
+          padding: 20px;
+          font-size: 30px;
+          text-align: center;
+          width: 40px;
+        } */
+
+        .chords-grid-container {
+            display: block;
+            /* flex-wrap: wrap; */
+            flex-direction: column;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, 0%);
+            margin-left: auto;
+            margin-right: auto;
+            /* margin-bottom: 22px; */
+            padding-bottom: 10px;
+            padding-top: 10px;
+            /* padding: 0px; */
+            padding-left: 0px;
+            background-color: #FFFFFF;
+            width: 19.5cm;
+            padding-right: 6px;
+            /* height: 1000px; */
+            /* justify-content: center; */
+        }
+
+
+        .grid-row-container {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            /* margin-left: 0px;
+            margin-right: 0px; */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+
+        .title-item {
+            font-size: 24px;
+            /* height: 30px; */
+            /* line-height: 60px; */
+            margin-left: 10px;
+            margin-right: 10px;
+            text-align: center;
+            vertical-align: center;
+            font-family: Avenir, Verdana;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .bpm-item {
+            font-size: 14px;
+            /* height: 30px; */
+            /* line-height: 30px; */
+            margin-bottom: 10px;
+            text-align: center;
+            vertical-align: center;
+            font-family: Avenir, Verdana;
+            text-align: center;
+            width: 100%;
+        }
+
+        .beat-item {
+            display: flex;
+            flex-direction: row;
+            background-color: rgba(255, 255, 255, 1.0);
+            border: 1px solid rgba(100, 100, 100, 1);
+            /* padding: 4px; */
+            /* margin-left: 10px;
+          margin-right: 10px; */
+            /* margin-top:6px; */
+            margin-bottom: 8px;
+
+            text-size-adjust: auto;
+            overflow-wrap: anywhere;
+
+            font-size: 16px;
+            font-size: 1.8vw;
+            width: 40px;
+            height: 50px;
+
+            align-items: center;
+            /* line-height: 25px; */
+            text-align: center;
+            vertical-align: center;
+            font-family: Avenir, 'Helvetica', Verdana, sans-serif;
+            text-align: left;
+            /* text-indent: 4px; */
+        }
+
+        .beat-separator {
+            background-color: rgba(100, 100, 100, 1.);
+            border: 1px solid rgba(0, 0, 0, 0.8);
+            width: 2px;
+            height: 50px;
+            /* width: 40px; */
+        }
+
+        .song-start-end {
+            background-color: rgba(100, 100, 100, 1.);
+            border: 1px solid rgba(0, 0, 0, 0.8);
+            width: 3px;
+            height: 50px;
+            /* width: 40px; */
+        }
+
+        .beat-info-item {
+            /* background-color: aqua; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            /* text-align: center; */
+            /* vertical-align: center; */
+            font-family: Garamond, 'Helvetica', Avenir, Verdana;
+            font-style: italic;
+            /* height: 100%, */
+            /* font-size: 15px; */
+            margin: 0px;
+            padding: 0px;
+            /* margin-top: auto; */
+            margin-bottom: 8px;
+            /* padding: auto; */
+        }
+
+        .break {
+            flex-basis: 100%;
+            height: 0;
+        }
+
+        /* .keyInfo {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+        } */
+
+        .key-in-beat-item {
+            /* display: flex; */
+            /* flex-direction: column; */
+            /* height: 40px; */
+            left: 0px;
+            top: 0px;
+            width: 22px;
+            height: 100%;
+            background-color: bisque;
+            /* text-align: center; */
+        }
+
+        .keySymbol {
+            display: flex;
+            flex-direction: column;
+            font-size: 2.2em;
+            width: 100%;
+            height: 60%;
+            align-content: center;
+            text-align: center;
+            justify-content: center;
+            background-color: bisque;
+            margin: 0px;
+        }
+
+        .keyName {
+            display: flex;
+            flex-direction: column;
+            font-size: 14px;
+            width: 100%;
+            height: 40%;
+            align-content: center;
+            text-align: center;
+            justify-content: center;
+        }
+
+
+        @media (max-width: 20cm) {
+            .chords-grid-container {
+                width: 100%;
+                /* margin: 0px; */
+                position: absolute;
+                top: 0;
+                right: 0;
+                /* bottom: 0; */
+                left: 0;
+                transform: translate(0%, 0%);
+                page-break-inside: avoid;
+                -webkit-region-break-inside: avoid;
+            }
+
+            /* .beat-item {
+                margin-bottom: 6px; 
+                text-indent: 2px;
+                font-size: 16px;
+            } */
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="chords-grid-container" id='chords-grid'>
+    </div>
+
+    <div id="json_dict_string" style="display: none;">
+    </div>
+
+    <p id="demo"></p>
+
+</body>
+
+<script>
+
+    chordGridElem = document.getElementById('chords-grid');
+    json_dict_string_elem = document.getElementById('json_dict_string');
+
+    // if (chordGridElem) {
+    //     debugger;
+    // }
+    var song_json_dict_global = undefined
+
+    var transition_width_px = 16 * 38;
+    var bar_number_per_row = 2.
+    if (chordGridElem.offsetWidth < transition_width_px) {
+        bar_number_per_row = 1.
+    }
+
+    if (json_dict_string_elem) {
+        if (json_dict_string_elem.firstChild && json_dict_string_elem.firstChild.textContent.length > 10) {
+            json_dict_string = json_dict_string_elem.firstChild.textContent;
+            make_chords_grid_from_json_string(json_dict_string);
+        }
+    }
+
+    var last_chord_grid_width = undefined
+
+    // debugger;
+
+
+    // 1 cm = 37.795276px;
+    window.onresize = function () {
+        debugger;
+        if (last_chord_grid_width > transition_width_px && chordGridElem.offsetWidth <= transition_width_px) {
+            bar_number_per_row = 1.;
+            make_chords_grid_from_json_object(song_json_dict_global);
+        }
+        else if (last_chord_grid_width <= transition_width_px && chordGridElem.offsetWidth > transition_width_px) {
+            bar_number_per_row = 2.;
+            make_chords_grid_from_json_object(song_json_dict_global);
+        }
+        last_chord_grid_width = chordGridElem.offsetWidth;
+    }
+
+
+    function changeNumberOfBars(i) {
+         bar_number_per_row = i;
+         make_chords_grid_from_json_object(song_json_dict_global);
+    }
+
+
+    function prepareForA4Print() {
+         bar_number_per_row = 4;
+         make_chords_grid_from_json_object(song_json_dict_global);
+    }
+
+
+    function clear_chords_grid() {
+        chordGridElem = document.getElementById('chords-grid');
+        while (chordGridElem.firstChild) {
+            chordGridElem.removeChild(chordGridElem.lastChild);
+        }
+    }
+
+
+    function make_chords_grid_from_json_object(song_json_dict) {
+
+        // debugger;
+
+        song_json_dict_global = song_json_dict
+
+        clear_chords_grid();
+
+        window.scrollTo(0, 0);
+
+        chordGridElem = document.getElementById('chords-grid');
+
+        var nameItem = document.createElement('div');
+        nameItem.className = 'title-item';
+        nameItem.appendChild(document.createTextNode(song_json_dict['name']))
+        chordGridElem.appendChild(nameItem)
+
+        if ('bpm' in song_json_dict) {
+            var bpmItem = document.createElement('div');
+            bpmItem.className = 'bpm-item';
+            bpmItem.appendChild(document.createTextNode('BPM ~ ' + song_json_dict['bpm']))
+            if ('capo' in song_json_dict && song_json_dict['capo'] > 0 ) {
+                bpmItem.appendChild(document.createTextNode(',  Capo ' + song_json_dict['capo']))
+            }
+            chordGridElem.appendChild(bpmItem)
+        }
+
+        var lastBeatInfoItem = undefined;
+
+        // return;
+
+        // document.getElementById("demo").innerHTML = JSON.stringify(song_structure);
+        // console.log(JSON.stringify(song_structure))
+
+        if ('barArray' in song_json_dict) {
+
+            // debugger;
+
+            let bar_left_border_width = 4;
+            let beat_border_width = 1;
+
+            song_structure = song_json_dict['barArray']
+
+            bars_n = song_structure.length
+
+            var currentKey = undefined;
+
+            var rowItem = undefined
+
+            var line_count = 0;
+
+            for (let bar_index = 0; bar_index < bars_n; bar_index++) {
+
+                // var delimitorItem = document.createElement('div');
+                // delimitorItem.className = ('break');
+                // chordGridElem.appendChild(beatItem)
+
+                bar = song_structure[bar_index];
+
+                console.log(JSON.stringify(bar))
+
+                isDelimitor = bar.isDelimitor
+
+                if (isDelimitor) {
+
+                    // var delimitorItem = document.createElement('div');
+                    // delimitorItem.className = ('break');
+                    // chordGridElem.appendChild(beatItem)
+                }
+                else {
+
+                    key = bar.keyName
+                    bpm = bar.bpm
+                    beats = bar.beats
+
+                    beats_n = beats.length
+
+                    var currentChordName = undefined;
+
+                    var bar_index_in_row = bar_index % bar_number_per_row;
+
+                    for (let beat_index = 0; beat_index < beats_n; beat_index++) {
+
+                        let startingBeat = (beat_index == 0 && bar_index == 0) || (beat_index == 0 && bar_index > 0 && song_structure[bar_index - 1].isDelimitor);
+                        let endingBeat = ((beat_index == beats_n - 1 && bar_index < bars_n - 1 && song_structure[bar_index + 1].isDelimitor) || (beat_index == beats_n - 1 && bar_index == bars_n - 1));
+                        // if (bar_index == 27) {
+                        //     debugger;
+                        // }
+                        beat = beats[beat_index]
+
+                        var beatItem = document.createElement('div');
+                        beatItem.className = ('beat-item');
+
+                        if (beat_index == 0) {
+
+                            beatItem.style.borderLeftWidth = bar_left_border_width + 'px';
+                            beatItem.style.width = `calc(${(100. / bar_number_per_row) / beats_n}% - ${(40. / bar_number_per_row) / beats_n}px - 3px - ${( startingBeat || endingBeat ) ? 2 : 0}px)`;
+
+                            if (bar_index_in_row == 0) {
+
+                                rowItem = document.createElement('div');
+                                rowItem.className = ('grid-row-container');
+
+                                var beatInfoItem = document.createElement('div');
+                                beatInfoItem.className = ('beat-info-item');
+                                textNode = document.createTextNode(`${line_count}`);
+                                beatInfoItem.appendChild(textNode);
+
+                                lastBeatInfoItem = beatInfoItem;
+                                line_count += 1;
+
+                                rowItem.appendChild(beatInfoItem)
+
+                                chordGridElem.appendChild(rowItem);
+                            }
+                        }
+                        else {
+                            beatItem.style.width = `calc(${(100. / bar_number_per_row) / beats_n}% - ${(40. / bar_number_per_row) / beats_n}px - 2px - ${( startingBeat || endingBeat ) ? 2 : 0}px)`;
+                        }
+
+                        if (bar_index < bars_n - 1 && bar_index_in_row < bar_number_per_row - 1 && beat_index == beats_n - 1) {
+                            beatItem.style.borderRightWidth = 0;
+                        }
+
+                        if (endingBeat) {
+                            beatItem.style.borderRightWidth = 4 + 'px';
+                        }
+
+                        if ( startingBeat ) {
+                            beatItem.style.borderLeftWidth = 0;
+                        }
+                        if ( endingBeat ) {
+                            beatItem.style.borderRightWidth = 0;
+                        }
+
+                        if (key != currentKey || startingBeat) {
+
+                            // beatInfoItem.appendChild(document.createElement("br"));
+
+                            var keyItem = document.createElement('div')
+                            // keyItem.className = 'keyInfo'
+                            keyItem.className = 'key-in-beat-item'
+
+                            var keySymbol = document.createElement('div')
+                            keySymbol.className = 'keySymbol'
+                            // keySymbol.innerHTML = 'aaaa'
+                            keySymbol.appendChild(document.createTextNode('𝄞'))
+                            keyItem.appendChild(keySymbol)
+
+                            var keyNameElement = document.createElement('div')
+                            keyNameElement.className = 'keyName';
+                            keyNameElement.style.textIndent = '0px';
+                            keyNameElement.appendChild(document.createTextNode(`${key}`))
+                            keyItem.appendChild(keyNameElement)
+
+                            // if (bar_index_in_row > 0) {
+                            //     keyItem.appendChild(document.createTextNode(`(bar ${bar_index})`));
+                            // }
+                            // lastBeatInfoItem.appendChild(keyItem)
+                            beatItem.appendChild(keyItem)
+
+                            currentKey = key;
+                        }
+
+                        if ( startingBeat ) {
+                            var startEndSeparator = document.createElement('div');
+                            startEndSeparator.className = ('song-start-end');
+                            rowItem.appendChild(startEndSeparator)
+                        }
+
+                        chordName = beat.chord
+                        if (chordName != currentChordName) {
+
+                            var chordNameElement = document.createElement('div')
+                            chordNameElement.style.textIndent = '4px';
+
+                            var regex = /^([A-F])b/;
+                            var chordNamePrettified = chordName.replace(regex, '$1b')
+                            regex = /^([A-F])#/;
+                            chordNamePrettified = chordNamePrettified.replace(regex, '$1#')
+                            chordTextNode = document.createTextNode(chordNamePrettified)
+                            chordNameElement.appendChild(chordTextNode)
+                            beatItem.appendChild(chordNameElement)
+                            currentChordName = chordName
+                        }
+
+                        // chordGridElem.appendChild(beatItem)
+                        rowItem.appendChild(beatItem)
+
+                        if ( endingBeat ) {
+                            var endSeparator = document.createElement('div');
+                            endSeparator.className = ('song-start-end');
+                            // chordGridElem.appendChild(endSeparator)
+                            rowItem.appendChild(endSeparator)
+                        }
+
+                        // var beatSeparator = document.createElement('div');
+                        // beatItem.className = ('beat-item');
+                        // beatItem.style.width = `calc(${(100.)/beats_n}% - 20px`;
+                    }
+                }
+            }
+        }
+
+        last_chord_grid_width = chordGridElem.offsetWidth
+        // debugger;
+    }
+
+
+    function b64DecodeUnicode(str) {
+        // Going backwards: from bytestream, to percent-encoding, to original string.
+        return decodeURIComponent(atob(str).split('').map(function(c) {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+    }
+
+    function make_chords_grid_from_base64_json_string(json_string_data) {
+        // var json_dict_string = window.atob(json_string_data);
+        var json_dict_string = b64DecodeUnicode(json_string_data);
+        self.make_chords_grid_from_json_string(json_dict_string);
+    }
+
+
+    function make_chords_grid_from_json_string(json_string) {
+        json_dict_string_elem = document.getElementById('json_dict_string')
+        while (json_dict_string_elem.firstChild) {
+            json_dict_string_elem.removeChild(json_dict_string_elem.lastChild);
+        }
+        json_dict_string_elem.appendChild(document.createTextNode(json_string))
+
+        // debugger;
+        song_json_dict = JSON.parse(json_string)
+        self.make_chords_grid_from_json_object(song_json_dict)
+    }
+
+
+
+    function make_chords_grid(json_file_path) {
+        // const data = require('test_data.json');
+        // debugger;
+        // alert(data);
+        // console.log(data);
+
+        fetch(json_file_path)
+            .then(response => {
+                // debugger;
+                return response.text();
+                // debugger;
+                // make_chords_grid_from_json_string(text);
+                // return response.json();
+            })
+            // .then(song_json_dict => {
+            //     make_chords_grid_from_json_object(song_json_dict);
+            // }
+            // );
+            .then(song_json_string => {
+                make_chords_grid_from_json_string(song_json_string);
+            }
+            );
+        // document.getElementById("demo").innerHTML = "HEELLOOO";
+    };
+
+    make_chords_grid("test_data.json");
+    // make_chords_grid_from_json_string('{\"name\": \"ios test name\"}')
+
+</script>
+
+</html>

@@ -1,0 +1,108 @@
+[
+  {
+    "american": "C",
+    "latin": "Do",
+    "german": "C"
+  },
+  {
+    "american": "C#",
+    "latin": "Do#",
+    "german": "C#"
+  },
+  {
+    "american": "D",
+    "latin": "Re",
+    "german": "D"
+  },
+    {
+      "american": "D#",
+      "latin": "Re#",
+      "german": "D#"
+  },
+    {
+      "american": "E",
+      "latin": "Mi",
+      "german": "E"
+  },
+    {
+      "american": "E#",
+      "latin": "Mi#",
+      "german": "E#"
+  },
+  {
+    "american": "F",
+    "latin": "Fa",
+    "german": "F"
+  },
+  {
+    "american": "F#",
+    "latin": "Fa#",
+    "german": "F#"
+  },
+  {
+    "american": "G",
+    "latin": "Sol",
+    "german": "G"
+  },
+  {
+    "american": "G#",
+    "latin": "Sol#",
+    "german": "G#"
+  },
+    {
+      "american": "A",
+      "latin": "La",
+      "german": "A"
+  },
+  {
+    "american": "A#",
+    "latin": "La#",
+    "german": "A#"
+  },
+  {
+    "american": "B",
+    "latin": "Si",
+    "german": "H"
+  },
+  {
+    "american": "B#",
+    "latin": "Si#",
+    "german": "H#"
+  },
+  {
+    "american": "Cb",
+    "latin": "Dob",
+    "german": "Cb"
+  },
+  {
+    "american": "Db",
+    "latin": "Reb",
+    "german": "Db"
+  },
+  {
+    "american": "Eb",
+    "latin": "Mib",
+    "german": "Eb"
+  },
+  {
+    "american": "Fb",
+    "latin": "Fab",
+    "german": "Fb"
+  },
+  {
+    "american": "Gb",
+    "latin": "Solb",
+    "german": "Gb"
+  },
+    {
+      "american": "Ab",
+      "latin": "Lab",
+      "german": "Ab"
+  },
+  {
+    "american": "Bb",
+    "latin": "Sib",
+    "german": "B"
+  }
+]
+
